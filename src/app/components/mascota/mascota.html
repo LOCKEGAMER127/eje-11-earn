@@ -18,7 +18,7 @@
                 <input type="number" class="form-control" id="Edad" aria-describedby="Edadhelp" [(ngModel)] = mascota.edad>
                 <div id="Edadhelp" class="form-text">Ingrese la edad de la mascota.</div>
             </div>
-            <button type="button" class="btn btn-success" (click)="guardar()"> {{editando ? 'Editar' : 'Guardar'}}</button>
+            <button type="button" class="btn btn-success" (click)="GuardarMascota()"> {{editando ? 'Editar' : 'Guardar'}}</button>
         <!--</form>-->
 
         <h2 class="mt-4">Lista de Mascotas</h2><br>
@@ -34,15 +34,13 @@
             </thead>
             <tbody>
                 @for (mascota of mascotas; track mascota.id ){
-                    
-                
                 <tr>
                     <th scope="row">{{mascota.id}}</th>
                     <td>{{mascota.nombre}}</td>
                     <td>{{mascota.edad}}</td>
                     <td>
-                        <button type="button" class="btn btn-primary" style = 'margin-right: 10px;'>Editar</button>
-                        <button type="button" class="btn btn-danger">Eliminar</button>
+                        <button type="button" class="btn btn-primary" style = 'margin-right: 10px;' (click)="actualizarMascota(mascota)">Editar</button>
+                        <button type="button" class="btn btn-danger" (click)="eliminarMascota(mascota.id)">Eliminar</button>
                     </td>
                 </tr>
             }

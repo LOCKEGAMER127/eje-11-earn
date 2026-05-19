@@ -44,15 +44,39 @@ export class Mascota implements OnInit {
   }
 
   GuardarMascota() {
-    
+    //Guardado mediante el servicio
+    if (this.editando){
+      this.mascotaService.update({ ...this.mascota });
+      this.editando = false;
+    }else{
+    this.mascotaService.create ( {
+      ...this.mascota
+      //esta es otra forma de hacer lo mismo
+
+      //id: this.mascota.id,
+      //nombre : this.mascota.nombre,
+      //edad : this.mascota.edad
+      } ) 
+    }
+    this.limpiarMascota()
   }
 
-  actualizarMascota() {
-
+  actualizarMascota(mascotaactualizar: MascotaModel) {
+    this.mascota ={ ...mascotaactualizar};
+    this.editando = true;
   }
 
-  eliminarMascota() {
+  eliminarMascota(id:number) {
+    this.mascotaService.delete(id);
+    this.listarMascotas();
+  }
 
+  limpiarMascota(){
+    this.mascota = {
+      id: 0,
+      nombre: '',
+      edad: 0
+    }
   }
 
 }
